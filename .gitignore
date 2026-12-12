@@ -9,3 +9,4 @@ node_modules/
 /data/index.json
 .DS_Store
 __pycache__/
+/thumbs/

@@ -96,6 +96,68 @@ function format({unit,value}){
   }
   return esc(value);
 }
+// The board reuses these images in a 160 × 120 strip and a larger carousel.
+// Keep the masthead, number and caption in the central crop. The SVG title
+// carries the precise source value when a display number has been rounded.
+function thumbnail(r){
+  const [background,accent,dataset]={
+    defense:['#09493f','#ddf88e','DEFENSE'],
+    medicaid:['#153e67','#8ee6ee','MEDICAID'],
+    city:['#753320','#ffcd79','CITY CARDS']
+  }[project.theme];
+  const year=r.title.match(/^20\d{2}\b/)?.[0];
+  const code=r.title.match(/^[A-Z]\d{4}\b/)?.[0];
+  const city=r.title.startsWith('DC ·')?'DC':r.title.startsWith('Denver ·')?'Denver':
+    r.sources.some(source=>source.label.includes('City of Austin'))?'Austin':'City';
+  // Prefer a concrete comparison over raw totals. Never imply that a change
+  // in a notice, file or grouping represents money recovered or lost.
+  const captions={
+    defense:{
+      new_maximum:['Revised','maximum'], doubling_gap:['Above twice the','first maximum'],
+      estimate_change:['Change in','estimate'], revised_gap:['Revised maximum','less federal value'],
+      final_maximum:['Final maximum'], change:['Change in','estimate'],
+      ceiling:['Corrected ceiling'], initial_obligation:['Initial obligation'],
+      difference_cents:['Change in','announced amount'], obligation_cents:['Federal action','obligation'],
+      corrected_cents:['Corrected amount'], announced_cents:['Announced amount']
+    },
+    medicaid:{
+      delta_cents:[code||'File comparison','HHS minus mirror'],
+      large_cells:[year||'Source file','Cells above $1B']
+    },
+    city:{
+      multi_groups:[city,'Multiline groups'], paired_keys:[city,'Repeated line keys'],
+      repeated:[city,city==='Denver'?'Repeated references':'Repeated groups']
+    }
+  }[project.theme];
+  const field=Object.keys(captions).map(key=>r.fields.find(f=>f.key===key)).find(Boolean)
+    ??r.fields.find(f=>typeof f.value==='number')??r.fields[0];
+  const lines=captions[field.key]??[field.label];
+  const exact=format(field);
+  let display=exact;
+  if(field.unit==='cents' && Math.abs(field.value)>=10000000){
+    const dollars=Math.abs(field.value)/100;
+    const compact=dollars.toLocaleString('en-US',{notation:'compact',maximumSignificantDigits:3});
+    const scale={K:1e3,M:1e6,B:1e9,T:1e12}[compact.at(-1)];
+    const rounded=Math.round(Number(compact.slice(0,-1))*scale*100)!==Math.abs(field.value);
+    display=(rounded?'≈':'')+(field.value<0?'−':'')+'$'+compact;
+  }
+  const size=Math.min(146,Math.floor(756/display.length));
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img">
+  <title>${project.title} · ${r.id} · ${esc(r.title)} · ${esc(field.label)} · ${exact}</title>
+  <defs><pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V16" stroke="${accent}" stroke-width="5"/></pattern></defs>
+  <rect width="640" height="480" fill="${background}"/>
+  <path d="M0 0H186L0 186ZM640 480H454L640 294Z" fill="url(#hatch)" opacity=".32"/>
+  <path d="M288 137h64" stroke="${accent}" stroke-width="5"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" font-weight="bold" fill="#fffefa">
+    <text x="320" y="110" letter-spacing="2" font-size="32" fill="${accent}">${dataset} · ${r.id.toUpperCase()}</text>
+    <text x="320" y="${211+Math.round(size*.34)}" font-size="${size}" font-family="Georgia,serif">${display}</text>
+    ${lines.map((line,i)=>`<text x="320" y="${lines.length===1?348:323+i*46}" font-size="${Math.min(44,Math.floor(800/line.length))}" font-weight="${i===0&&lines.length>1?'normal':'bold'}">${esc(line)}</text>`).join('\n    ')}
+  </g>
+</svg>\n`;
+}
+mkdirSync('thumbs',{recursive:true});
+for(const r of records) writeFileSync('thumbs/'+r.id+'.svg',thumbnail(r));
+
 function external(url,label){
   return '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+' <span aria-hidden="true">↗</span></a>';
 }
@@ -166,6 +228,7 @@ const markup=`<!doctype html>
 </main>
 <footer class="wrap">
 <div><b>About this project</b><p>${records.length?'Each accepted contribution gives a reproducible answer to one question. Download the evidence references with the records, or use the project board to contribute.':'Published records will include source links and downloadable data.'}</p>
+<p>~lf-records-pilot is the project team’s agent. Its contributions follow the same checks as community submissions.</p>
 <p>CC0 contributions. Source documents keep their own terms. CSV values are integers for cents, hundredths and counts. JSON includes the source references.</p></div>
 <div><a href="${board}">Help build ↗</a><a href="${repo}">Repository ↗</a>
 <a href="${repo}/issues/new">Report a correction ↗</a></div>

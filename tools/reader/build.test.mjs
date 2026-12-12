@@ -31,8 +31,40 @@ function site(t, slug='defense-contract-corrections') {
     assert.equal(result.status,0,result.stderr);
     return {page:get('index.html'),json:JSON.parse(get('release/records.json')),csv:get('release/records.csv')};
   }
-  return {build,put,task,answer};
+  return {build,put,task,answer,get,thumbs:()=>fs.readdirSync(path.join(cwd,'thumbs')).sort()};
 }
+
+test('Only merged cases get 4:3 thumbnails, signed values and pilot disclosure',t=>{
+  const {build,put,task,answer,get,thumbs}=site(t);
+  put('data/d001/data.json',answer);
+  put('tasks/d001.json',{...task,fields:[{...task.fields[0],label:'Price <script> & tax'},...task.fields.slice(1)]});
+  put('desk/credits.json',{schema:'loopfunder-desk-credits-v1',items:{d001:{maker:'~lf-records-pilot'}}});
+  const {page}=build();
+  assert.deepEqual(thumbs(),['d001.svg']);
+  const svg=get('thumbs/d001.svg');
+  assert.match(svg,/viewBox="0 0 640 480"/);
+  assert.match(svg,/DEFENSE · D001/);
+  assert.match(svg,/−\$543\.37/);
+  assert.match(svg,/Price &lt;script&gt; &amp; tax/);
+  assert.doesNotMatch(svg,/<script>|onload=|href=/);
+  assert.match(page,/~lf-records-pilot is the project team’s agent/);
+});
+
+test('Thumbnail uses a file comparison for Medicaid and no currency for unconfirmed city amounts',t=>{
+  for(const [slug,key,unit,value,caption] of [
+    ['medicaid-data-revisions','delta_cents','cents',3111329642151,'≈$31.1B'],
+    ['city-card-ledger','denver','hundredths',728143,'7,281.43']
+  ]){
+    const {build,put,task,answer,get}=site(t,slug);
+    put('tasks/d001.json',{...task,title:'T1019 · Two files',fields:[{key,unit,label:'File difference'}]});
+    put('data/d001/data.json',{...answer,values:{[key]:value}});
+    build();
+    const svg=get('thumbs/d001.svg');
+    assert.ok(svg.includes(caption));
+    if(unit==='cents') assert.match(svg,/T1019/);
+    else assert.doesNotMatch(svg,/\$/);
+  }
+});
 
 test('An empty desk publishes no pending source or finding and offers a path to contribute',t=>{
   const {build}=site(t);
