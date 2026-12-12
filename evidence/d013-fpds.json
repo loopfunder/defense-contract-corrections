@@ -1,0 +1,32 @@
+[
+  {
+    "source": "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&q=PIID%3A%22W912DR19C0013%22+SIGNED_DATE%3A%5B2026%2F02%2F09%2C2026%2F02%2F09%5D",
+    "PIID": "W912DR19C0013",
+    "modNumber": "A00078",
+    "signedDate": "2026-02-09 00:00:00",
+    "dollarValues": {
+      "obligatedAmount": "-286492.00",
+      "baseAndExercisedOptionsValue": "638742318.43",
+      "baseAndAllOptionsValue": "638742318.43"
+    },
+    "financial_text": [
+      "CONTRACT AMOUNT DECREASED ($286,492.00)"
+    ],
+    "description_sha256": "efba691027029fea182dfa86c712719333f7a0e94faec5b6a197085aa4b3a329"
+  },
+  {
+    "source": "https://www.fpds.gov/ezsearch/FEEDS/ATOM?FEEDNAME=PUBLIC&q=PIID%3A%22W912DR19C0013%22+SIGNED_DATE%3A%5B2026%2F02%2F23%2C2026%2F02%2F23%5D",
+    "PIID": "W912DR19C0013",
+    "modNumber": "A00079",
+    "signedDate": "2026-02-23 00:00:00",
+    "dollarValues": {
+      "obligatedAmount": "-427706.00",
+      "baseAndExercisedOptionsValue": "0.00",
+      "baseAndAllOptionsValue": "0.00"
+    },
+    "financial_text": [
+      "CONTRACT AMOUNT DECREASED ($427,706.00)"
+    ],
+    "description_sha256": "8c3b402ef4c9f7bed6c7b4f8b8cfd1c7a14d96d812b0d47917a0035bf0fbee09"
+  }
+]

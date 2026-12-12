@@ -1,0 +1,28 @@
+{
+  "filters": {
+    "award_type_codes": [
+      "D"
+    ],
+    "award_ids": [
+      "W912DR19C0013"
+    ],
+    "time_period": [
+      {
+        "start_date": "2019-03-01",
+        "end_date": "2026-12-11"
+      }
+    ]
+  },
+  "columns": [
+    "contract_transaction_unique_key",
+    "award_id_piid",
+    "modification_number",
+    "action_date",
+    "federal_action_obligation",
+    "base_and_exercised_options_value",
+    "base_and_all_options_value",
+    "transaction_description"
+  ],
+  "file_format": "csv",
+  "limit": 1000
+}

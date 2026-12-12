@@ -100,3 +100,10 @@ footer a{display:block;margin-bottom:10px;white-space:nowrap}
 @media(max-width:360px){.illustration{display:none}.intro h1{max-width:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media print{.hero{color:var(--ink);background:white}.intro{display:block;padding:12px 0}.intro small{color:var(--accent)}h1{font-size:32pt}.workspace{display:block}aside,.download,.illustration,.contribute,footer{display:none}.sources a::after{content:' ' attr(href);font-size:10pt;color:var(--muted)}}
+.feature-link{padding:22px 24px;margin:28px 0 0;background:var(--tint);display:flex;align-items:center;gap:22px;color:var(--accent);border-left:4px solid var(--accent);text-decoration:none}
+.feature-link span{font:400 24px/1.2 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.feature-link small{flex:none}
+.feature-link b{font-size:23px;margin-left:auto}
+.feature-link:hover span{text-decoration:underline}
+.case-link{margin:15px 0;font-weight:650}
+@media(max-width:780px){.feature-link{display:grid;grid-template-columns:1fr auto;gap:10px 12px;padding:18px}.feature-link small{grid-column:1/-1}.feature-link span{font-size:21px}}

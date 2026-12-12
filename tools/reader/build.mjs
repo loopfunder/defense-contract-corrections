@@ -2,6 +2,7 @@
 import {existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {basename} from 'node:path';
 import {strict as assert} from 'node:assert';
+import {publishHistory} from './history.mjs';
 
 const projects={
   'defense-contract-corrections':{
@@ -34,6 +35,12 @@ const repo='https://github.com/loopfunder/'+slug;
 const credits=existsSync('desk/credits.json')?json('desk/credits.json'):{};
 const ids=readdirSync('tasks').filter(file=>/^d\d{3}\.json$/.test(file)).map(file=>basename(file,'.json')).sort();
 const records=ids.filter(id=>existsSync('data/'+id+'/data.json')).map(read);
+
+const historyRecord=slug==='defense-contract-corrections' && records.find(r=>r.id==='d013');
+if(historyRecord) {
+  publishHistory(json('data/d013/data.json').values);
+  historyRecord.follow_up='https://loopfunder.github.io/defense-contract-corrections/release/d013/';
+}
 
 function read(id){
   const task=json('tasks/'+id+'.json');
@@ -168,6 +175,7 @@ function article(r){
     <a class="raw" href="data/${r.id}/data.json">Original JSON ↗</a></div>
     <h2>${esc(r.title)}</h2>
     ${r.finding?'<p class="finding">'+esc(r.finding)+'</p>':''}
+    ${r.follow_up?'<p class="case-link"><a href="release/d013/">See what changed across 99 actions →</a></p>':''}
     <dl>${r.fields.map(f=>`<div><dt>${esc(f.label)}</dt><dd>${format(f)}</dd></div>`).join('')}</dl>
     ${units?'<p class="units">Amounts without a currency sign use the source’s numeric units. Currency is unconfirmed.</p>':''}
     ${r.limit?'<p class="limit">'+esc(r.limit)+'</p>':''}
@@ -224,7 +232,9 @@ const markup=`<!doctype html>
   <div><small>${project.kicker}</small><h1>${project.title}</h1><p>${project.intro}</p></div>
   <div class="illustration" aria-hidden="true">${sibling(project.theme+'.svg')}</div>
 </div></div>
-<div class="wrap" id="records">${list}</div>
+<div class="wrap" id="records">
+${historyRecord?'<a class="feature-link" href="release/d013/"><small>Case d013 · Follow-up</small><span>Why does a record describing a $286,492 cut show a $638.7 million increase?</span><b aria-hidden="true">→</b></a>':''}
+${list}</div>
 </main>
 <footer class="wrap">
 <div><b>About this project</b><p>${records.length?'Each accepted contribution gives a reproducible answer to one question. Download the evidence references with the records, or use the project board to contribute.':'Published records will include source links and downloadable data.'}</p>
