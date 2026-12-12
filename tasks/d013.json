@@ -1,0 +1,69 @@
+{
+  "id": "d013",
+  "title": "Which value did the Hensel Phelps release use?",
+  "question": "Find the award ID and original and corrected headline amounts. Compare them with the initial federal obligation, value with exercised options and value with all options. Which federal field exactly matches the corrected amount?",
+  "method": "Link the correction by company, publication history and quoted prior amount. Read federal_action_obligation, base_and_exercised_options_value and base_and_all_options_value on modification 0. Compare exact amounts. Remove hyphens from IDs. Enter USD as integer cents.",
+  "sources": [
+    {
+      "label": "Original notice",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/1799365/contracts-for-mar-28-2019/",
+      "locator": "Hensel Phelps Construction · 2019-03-28 · shard-00001.parquet · row_index 2 · SHA-256 of UTF-8 text",
+      "sha256": "f9080fea92c5ec8e02ff8e1bbc4c0e5eb1d7b27ffe34a5c8f2809c3f731c8855"
+    },
+    {
+      "label": "Correction",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/1806140/contracts-for-apr-4-2019/",
+      "locator": "Hensel Phelps Construction · 2019-04-04 · shard-00002.parquet · row_index 12 · SHA-256 of UTF-8 text",
+      "sha256": "6890eb06007eab8f1831f4d7f3a19fb2001ac059dca1d8866b019e11e9c67815"
+    },
+    {
+      "label": "USAspending",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_W912DR19C0013_9700_-NONE-_-NONE-/",
+      "locator": "Transaction 0 in evidence CSV · use action fields from the transaction download. Award API totals can include later changes."
+    }
+  ],
+  "evidence": "evidence/fresh-d013.csv",
+  "fields": [
+    {
+      "key": "contract_id",
+      "label": "Contract ID",
+      "unit": "id"
+    },
+    {
+      "key": "original_cents",
+      "label": "Original amount",
+      "unit": "cents"
+    },
+    {
+      "key": "corrected_cents",
+      "label": "Corrected amount",
+      "unit": "cents"
+    },
+    {
+      "key": "obligation_cents",
+      "label": "Federal action obligation",
+      "unit": "cents"
+    },
+    {
+      "key": "exercised_cents",
+      "label": "Base plus exercised options",
+      "unit": "cents"
+    },
+    {
+      "key": "all_options_cents",
+      "label": "Base plus all options",
+      "unit": "cents"
+    },
+    {
+      "key": "corrected_match",
+      "label": "Field matching the correction",
+      "unit": "choice",
+      "options": [
+        "Obligation",
+        "Exercised options",
+        "All options",
+        "None"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "d004",
+  "title": "Do the food contract date and maximum agree?",
+  "question": "Check whether the La Mirada award’s revised date and maximum align with the federal record. Measure the release interval, both announcement gaps and the obligation attached to the initial parent action.",
+  "method": "Use publication dates for elapsed calendar days. Compare the corrected award date to date_signed. Subtract base_and_all_options from each announcement separately, keeping cents. Use federal_action_obligation for modification 0. Classify agreement using the corrected award date and exact revised maximum only.",
+  "sources": [
+    {
+      "label": "First notice",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/606026/contracts-for-sep-23-2014/",
+      "locator": "Archive shard 00002, 2014-09-23, row_index 34. SHA-256 covers UTF-8 paragraph text.",
+      "sha256": "7b0771bd6bd6c977fb3b7896bdc4b11b54f36e5f0f6e5df70f1dd3cfd95d60f5"
+    },
+    {
+      "label": "Correction",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/606696/contracts-for-sep-29-2014/",
+      "locator": "Archive shard 00002, 2014-09-29, row_index 88. SHA-256 covers UTF-8 paragraph text.",
+      "sha256": "b6d89747804af1b0c35660b41c87055db02dbc97148d257d413bf26b0ec12888"
+    },
+    {
+      "label": "USAspending award",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_IDV_SPE30014D3043_9700/",
+      "locator": "GET on December 11, 2026. Inspect piid, date_signed, base_and_all_options. SHA-256 covers response bytes.",
+      "sha256": "37f7aecc563dbc69f78ce9a5195aef64c18c48e3df0c74fbe8c94fe734cd6d2d"
+    },
+    {
+      "label": "USAspending actions",
+      "url": "https://api.usaspending.gov/api/v2/transactions/",
+      "locator": "POST with award_id CONT_IDV_SPE30014D3043_9700 as in REPRODUCE.md. Read results[0] for modification 0. SHA-256 covers response bytes.",
+      "sha256": "f419011350d1322715301eabd2e29bf9df3309909c4c51420d43aed71c897257"
+    }
+  ],
+  "fields": [
+    {
+      "key": "release_days",
+      "label": "Days between releases",
+      "unit": "count"
+    },
+    {
+      "key": "signed_date",
+      "label": "Federal signed date",
+      "unit": "date"
+    },
+    {
+      "key": "first_gap",
+      "label": "First maximum minus federal base and options",
+      "unit": "cents"
+    },
+    {
+      "key": "revised_gap",
+      "label": "Revised maximum minus federal base and options",
+      "unit": "cents"
+    },
+    {
+      "key": "initial_obligation",
+      "label": "Initial parent action obligation",
+      "unit": "cents"
+    },
+    {
+      "key": "alignment",
+      "label": "Corrected fields matching the federal record",
+      "unit": "choice",
+      "options": [
+        "Both",
+        "Date only",
+        "Maximum only",
+        "Neither"
+      ]
+    }
+  ],
+  "evidence": "evidence/d004-observations.csv"
+}

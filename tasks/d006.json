@@ -1,0 +1,54 @@
+{
+  "id": "d006",
+  "title": "Which of the two estimates changed?",
+  "question": "Match the correction to one of the two agreements in the first announcement. Preserve the unaffected estimate. Calculate both the change for the matched ID and the combined estimates after applying the correction once.",
+  "method": "Pair each estimate with its own preceding ID. Report the changed ID in uppercase without hyphens. Keep the other figure unchanged, then add it to the replacement. Subtract the original matched estimate from its replacement. Compare the replacement to the exact federal base_and_all_options for that ID. Return signed cents.",
+  "sources": [
+    {
+      "label": "First notice",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/624437/contracts-for-oct-15-2015/",
+      "locator": "Archive shard 00001, 2015-10-15, row_index 10. SHA-256 covers UTF-8 paragraph text.",
+      "sha256": "db31b1d3df9ed1258539dd36f7f33d0ba61cb633b73458db409f622b4e6b70e8"
+    },
+    {
+      "label": "Correction",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/624632/contracts-for-oct-16-2015/",
+      "locator": "Archive shard 00001, 2015-10-16, row_index 1. SHA-256 covers UTF-8 paragraph text.",
+      "sha256": "f1cfa721d94f13af34e8ca8b4b70d68bfb0a06e8413b098a433970cc5fa11276"
+    },
+    {
+      "label": "USAspending award",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_IDV_SPE60016D4000_9700/",
+      "locator": "GET on December 11, 2026. Inspect piid, date_signed, base_and_all_options. SHA-256 covers response bytes.",
+      "sha256": "958c18483aad5a4d6cc2a31c999cdc6920aee12f42da41716d5d0eca46ef23ce"
+    }
+  ],
+  "fields": [
+    {
+      "key": "changed_id",
+      "label": "Contract ID revised by the notice",
+      "unit": "id"
+    },
+    {
+      "key": "unaffected",
+      "label": "Unaffected estimate",
+      "unit": "cents"
+    },
+    {
+      "key": "change",
+      "label": "Replacement minus matched estimate",
+      "unit": "cents"
+    },
+    {
+      "key": "pair_total",
+      "label": "Combined estimates after correction",
+      "unit": "cents"
+    },
+    {
+      "key": "federal_gap",
+      "label": "Replacement minus federal base and options",
+      "unit": "cents"
+    }
+  ],
+  "evidence": "evidence/d006-observations.csv"
+}

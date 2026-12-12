@@ -1,0 +1,75 @@
+{
+  "id": "d009",
+  "title": "Which contract number belongs to BL Harbert?",
+  "question": "Compare the two June 2026 announcements. Record both contract numbers, the amount in the correction and the number of distinct fiscal years it lists for funding. Which notice identifies BL Harbert in the federal records, and what did that transaction obligate?",
+  "method": "Match each printed ID to its own modification 0 and check recipient_name. Use federal_action_obligation for the matching recipient. Count both years if a slash separates them. Remove hyphens from IDs. Enter USD as integer cents.",
+  "sources": [
+    {
+      "label": "Original notice",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/4505747/contracts-for-june-1-2026/",
+      "locator": "BL Harbert International · 2026-06-01 · shard-00000.parquet · row_index 3 · SHA-256 of UTF-8 text",
+      "sha256": "914fdfb1cbd37742a531629aa7f936b25ff74f3c2a72eec2badf4eebb150a335"
+    },
+    {
+      "label": "Correction",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/4506825/contracts-for-june-2-2026/",
+      "locator": "BL Harbert International · 2026-06-02 · shard-00000.parquet · row_index 4 · SHA-256 of UTF-8 text",
+      "sha256": "3c070274b486807e9975a973e11308c94f673d0f2387bc5413e2bc74005b6f5c"
+    },
+    {
+      "label": "Prior use of ID",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/4459874/contracts-for-april-15-2026/",
+      "locator": "Union Paving · 2026-04-15 · shard-00000.parquet · row_index 6 · SHA-256 of UTF-8 text",
+      "sha256": "9bf3e3847b9ef7d0f0f157becd268cc6949a056c629019be2b804a713412f99c"
+    },
+    {
+      "label": "USAspending · April",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_N4008526C0008_9700_-NONE-_-NONE-/",
+      "locator": "Transaction 0 in evidence CSV · use action fields from the transaction download. Award API totals can include later changes."
+    },
+    {
+      "label": "USAspending · May",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_N4008526C0013_9700_-NONE-_-NONE-/",
+      "locator": "Transaction 0 in evidence CSV · use action fields from the transaction download. Award API totals can include later changes."
+    }
+  ],
+  "evidence": "evidence/fresh-d009.csv",
+  "fields": [
+    {
+      "key": "original_id",
+      "label": "Original ID",
+      "unit": "id"
+    },
+    {
+      "key": "corrected_id",
+      "label": "Corrected ID",
+      "unit": "id"
+    },
+    {
+      "key": "announced_cents",
+      "label": "Announced amount",
+      "unit": "cents"
+    },
+    {
+      "key": "fiscal_years",
+      "label": "Distinct funding years",
+      "unit": "count"
+    },
+    {
+      "key": "matches",
+      "label": "Matching notice",
+      "unit": "choice",
+      "options": [
+        "Original",
+        "Correction",
+        "Both",
+        "Neither"
+      ]
+    },
+    {
+      "key": "obligation_cents",
+      "label": "Federal action obligation",
+      "unit": "cents"
+    }
+  ]
+}

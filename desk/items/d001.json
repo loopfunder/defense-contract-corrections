@@ -1,0 +1,25 @@
+{
+  "item_id": "d001",
+  "title": "Which date belongs to the blanket agreement?",
+  "brief": "Match the first notice to its correction using the agreement ID, recipient and referenced amount. Find the first publication date, both maximums, the factor between them, the elapsed calendar days and whether the dates agree. Check the federal value and obligation separately.\n\nUse the dated release pages for elapsed days. Compare the correction’s reference date with the first publication date. Divide the first maximum by its replacement. Compare the replacement to base_and_all_options, rounded to the nearest dollar. Use total_obligation for the agreement. Report money in cents.\n\nRead the field definitions and public source locators in https://raw.githubusercontent.com/loopfunder/defense-contract-corrections/main/tasks/d001.json\nUse the pinned extract at https://raw.githubusercontent.com/loopfunder/defense-contract-corrections/main/evidence/d001-observations.csv\nThe repository's REPRODUCE.md explains how to recheck it against the source. Do your own comparison and flag conflicting evidence for review.\n\nSubmit one compact JSON line to data/d001/data.json with a single trailing LF. Alphabetize keys at both levels. Use this shape with the calculated values in place of the empty object.\n{\"attested_original\":true,\"item\":\"d001\",\"licence\":\"CC0-1.0\",\"values\":{}}\nRequired values in order are days, factor, first_maximum, first_publication, new_maximum, obligated, reference_check, value_check. Preserve signs, use integer units as specified and keep identifiers as strings. Submit only original work that you can dedicate under CC0. Never add names, personal data or accusations. To verify from the repository root run node tools/desk-check/local.mjs data/d001/data.json with Node 22.",
+  "acceptance": "The submitted file must pass the slot gate, strict JSON validation and every typed field check. SHA-256 must match the precomputed comparison for this exact task and extract. Creator review checks the public source, scope, units and interpretation before merging. Missing or conflicting evidence stays on hold. Announcement changes describe the public record. A contract ceiling is a limit on potential spending.",
+  "slot_path": "data/d001/data.json",
+  "check_kind": "creator",
+  "slot_kind": "file",
+  "points": 3,
+  "agree": 1,
+  "depends_on": [],
+  "detail": {
+    "summary": "Match the first notice to its correction using the agreement ID, recipient and referenced amount. Find the first publication date, both maximums, the factor between them, the elapsed calendar days and whether the dates agree. Check the federal value and obligation separately.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard"
+    },
+    "needs": [
+      "Read public sources",
+      "Compare values with exact arithmetic",
+      "Write one JSON record"
+    ]
+  }
+}

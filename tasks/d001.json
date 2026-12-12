@@ -1,0 +1,77 @@
+{
+  "id": "d001",
+  "title": "Which date belongs to the blanket agreement?",
+  "question": "Match the first notice to its correction using the agreement ID, recipient and referenced amount. Find the first publication date, both maximums, the factor between them, the elapsed calendar days and whether the dates agree. Check the federal value and obligation separately.",
+  "method": "Use the dated release pages for elapsed days. Compare the correction’s reference date with the first publication date. Divide the first maximum by its replacement. Compare the replacement to base_and_all_options, rounded to the nearest dollar. Use total_obligation for the agreement. Report money in cents.",
+  "sources": [
+    {
+      "label": "First notice",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/4401832/contracts-for-feb-9-2026/",
+      "locator": "Archive shard 00000, 2026-02-09, row_index 0. SHA-256 covers UTF-8 paragraph text.",
+      "sha256": "7317a2a53d1dea8b6a16203034064107c5386d71195f7550a74135d4ab623287"
+    },
+    {
+      "label": "Correction",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/4406926/contracts-for-feb-13-2026/",
+      "locator": "Archive shard 00000, 2026-02-13, row_index 8. SHA-256 covers UTF-8 paragraph text.",
+      "sha256": "e0eec3a9e1a832b4d1839ee3761fabcb618eb7119dc833b1831ec65bc2fc8c17"
+    },
+    {
+      "label": "USAspending award",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_IDV_FA857126A0003_9700/",
+      "locator": "GET on December 11, 2026. Inspect piid, date_signed, base_and_all_options, total_obligation, recipient.recipient_name. SHA-256 covers response bytes.",
+      "sha256": "1ea7b1888ba7e7334b7248819b33931601bddb6f60bff853d43e4d3033289647"
+    }
+  ],
+  "fields": [
+    {
+      "key": "first_publication",
+      "label": "First publication date",
+      "unit": "date"
+    },
+    {
+      "key": "first_maximum",
+      "label": "Original maximum",
+      "unit": "cents"
+    },
+    {
+      "key": "new_maximum",
+      "label": "Revised maximum",
+      "unit": "cents"
+    },
+    {
+      "key": "factor",
+      "label": "First maximum divided by revised maximum",
+      "unit": "count"
+    },
+    {
+      "key": "days",
+      "label": "Days between releases",
+      "unit": "count"
+    },
+    {
+      "key": "reference_check",
+      "label": "Reference date versus first publication",
+      "unit": "choice",
+      "options": [
+        "Same date",
+        "Different dates"
+      ]
+    },
+    {
+      "key": "value_check",
+      "label": "Revised maximum versus federal value",
+      "unit": "choice",
+      "options": [
+        "Same rounded amount",
+        "Different rounded amounts"
+      ]
+    },
+    {
+      "key": "obligated",
+      "label": "Agreement obligation",
+      "unit": "cents"
+    }
+  ],
+  "evidence": "evidence/d001-observations.csv"
+}

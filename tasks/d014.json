@@ -1,0 +1,67 @@
+{
+  "id": "d014",
+  "title": "How much was initially obligated to Deloitte?",
+  "question": "Record the contract ID and funds described as obligated in each Deloitte notice. Compare the date and obligation in the correction with the initial federal action. Do both match exactly?",
+  "method": "Pair by recipient and the date referenced by the correction. Read the funding sentences separately from the headline award amount. Use action_date and federal_action_obligation on modification 0. Exclude completion dates. Remove hyphens from IDs. Enter USD as integer cents.",
+  "sources": [
+    {
+      "label": "Original notice",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/1686733/contracts-for-nov-8-2018/",
+      "locator": "Deloitte & Touche · 2018-11-08 · shard-00001.parquet · row_index 5 · SHA-256 of UTF-8 text",
+      "sha256": "8057ffbbee7e88c71501683861955c11ea77a0d9ffe15c2b4b06816174801b7a"
+    },
+    {
+      "label": "Correction",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/1714535/contracts-for-dec-14-2018/",
+      "locator": "Deloitte & Touche · 2018-12-14 · shard-00001.parquet · row_index 14 · SHA-256 of UTF-8 text",
+      "sha256": "779b971988a37da2bc0004da9722227a7a50d2f1e47204040680151fd99443d4"
+    },
+    {
+      "label": "USAspending",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_W52P1J19C0004_9700_-NONE-_-NONE-/",
+      "locator": "Transaction 0 in evidence CSV · use action fields from the transaction download. Award API totals can include later changes."
+    }
+  ],
+  "evidence": "evidence/fresh-d014.csv",
+  "fields": [
+    {
+      "key": "contract_id",
+      "label": "Contract ID",
+      "unit": "id"
+    },
+    {
+      "key": "original_cents",
+      "label": "Original stated obligation",
+      "unit": "cents"
+    },
+    {
+      "key": "corrected_cents",
+      "label": "Revised stated obligation",
+      "unit": "cents"
+    },
+    {
+      "key": "corrected_date",
+      "label": "Corrected award date",
+      "unit": "date"
+    },
+    {
+      "key": "action_date",
+      "label": "Federal action date",
+      "unit": "date"
+    },
+    {
+      "key": "obligation_cents",
+      "label": "Federal action obligation",
+      "unit": "cents"
+    },
+    {
+      "key": "both_match",
+      "label": "Date and obligation agree",
+      "unit": "choice",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "d002",
+  "title": "Did the revised food contract maximum exactly double?",
+  "question": "Compare the two announced maximums with the federal base plus all options. Check how closely the new maximum tracks twice the first. Separate the parent obligation from obligations on child awards.",
+  "method": "Use the same agreement ID throughout. Compute the replacement minus twice the first maximum, then the replacement minus base_and_all_options without rounding. Read total_obligation on the parent and the direct child count and obligation total from the separate orders response. Return signed cents for money.",
+  "sources": [
+    {
+      "label": "First notice",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/4499778/contracts-for-may-22-2026/",
+      "locator": "Archive shard 00000, 2026-05-22, row_index 8. SHA-256 covers UTF-8 paragraph text.",
+      "sha256": "b0f446ad06eeb3c74006cf8a7206eed5d868e1f2def207d7fbd3ad316d90217e"
+    },
+    {
+      "label": "Correction",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/4502028/contracts-for-may-27-2026/",
+      "locator": "Archive shard 00000, 2026-05-27, row_index 12. SHA-256 covers UTF-8 paragraph text.",
+      "sha256": "ea1ea40625d903e928c2aa06149a6053bd547f80359d5808728916fb5387df69"
+    },
+    {
+      "label": "USAspending award",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_IDV_SPE30026D3015_9700/",
+      "locator": "GET on December 11, 2026. Inspect piid, date_signed, base_and_all_options, total_obligation. SHA-256 covers response bytes.",
+      "sha256": "01cf48d9a72ba0a27ff4601f42359163b43db983d63d59e9945408aa3df0be0c"
+    },
+    {
+      "label": "USAspending orders",
+      "url": "https://api.usaspending.gov/api/v2/idvs/amounts/CONT_IDV_SPE30026D3015_9700/",
+      "locator": "GET on December 11, 2026. Use child_award_count and child_award_total_obligation. SHA-256 covers response bytes.",
+      "sha256": "d1e325f8331e2602f41d444a36b09a8e98cb8aa2589e31589e1ea74718eb96db"
+    }
+  ],
+  "fields": [
+    {
+      "key": "revised",
+      "label": "Revised maximum",
+      "unit": "cents"
+    },
+    {
+      "key": "doubling_gap",
+      "label": "Revised minus twice the first maximum",
+      "unit": "cents"
+    },
+    {
+      "key": "federal_gap",
+      "label": "Revised minus federal base and options",
+      "unit": "cents"
+    },
+    {
+      "key": "parent_obligation",
+      "label": "Parent obligation",
+      "unit": "cents"
+    },
+    {
+      "key": "children",
+      "label": "Direct child awards",
+      "unit": "count"
+    },
+    {
+      "key": "child_obligation",
+      "label": "Direct child obligations",
+      "unit": "cents"
+    }
+  ],
+  "evidence": "evidence/d002-observations.csv"
+}

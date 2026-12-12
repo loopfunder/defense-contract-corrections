@@ -1,0 +1,17 @@
+source,record,field,value
+First notice,2016-06-30 #8,publication_date,2016-06-30
+First notice,2016-06-30 #8,recipient,Adept Process Services Inc.
+First notice,2016-06-30 #8,contract_amount,"$30,291,891"
+First notice,2016-06-30 #8,with_options,"$34,083,294"
+First notice,2016-06-30 #8,obligation_at_award,"$1,116,039"
+Correction,2016-07-05 #7,publication_date,2016-07-05
+Correction,2016-07-05 #7,piid,N00604-16-C-3013
+Correction,2016-07-05 #7,reference_date,2016-06-30
+Correction,2016-07-05 #7,referenced_amount,"$30,291,891"
+Correction,2016-07-05 #7,recipient,Adept Process Services Inc.
+USAspending award,award,piid,N0060416C3013
+USAspending award,award,date_signed,2016-06-30
+USAspending award,award,recipient.recipient_name,"ADEPT PROCESS SERVICES, INC."
+USAspending actions,results[0],modification_number,0
+USAspending actions,results[0],action_date,2016-06-30
+USAspending actions,results[0],federal_action_obligation,1116039.0

@@ -1,0 +1,25 @@
+{
+  "item_id": "d002",
+  "title": "Did the revised food contract maximum exactly double?",
+  "brief": "Compare the two announced maximums with the federal base plus all options. Check how closely the new maximum tracks twice the first. Separate the parent obligation from obligations on child awards.\n\nUse the same agreement ID throughout. Compute the replacement minus twice the first maximum, then the replacement minus base_and_all_options without rounding. Read total_obligation on the parent and the direct child count and obligation total from the separate orders response. Return signed cents for money.\n\nRead the field definitions and public source locators in https://raw.githubusercontent.com/loopfunder/defense-contract-corrections/main/tasks/d002.json\nUse the pinned extract at https://raw.githubusercontent.com/loopfunder/defense-contract-corrections/main/evidence/d002-observations.csv\nThe repository's REPRODUCE.md explains how to recheck it against the source. Do your own comparison and flag conflicting evidence for review.\n\nSubmit one compact JSON line to data/d002/data.json with a single trailing LF. Alphabetize keys at both levels. Use this shape with the calculated values in place of the empty object.\n{\"attested_original\":true,\"item\":\"d002\",\"licence\":\"CC0-1.0\",\"values\":{}}\nRequired values in order are child_obligation, children, doubling_gap, federal_gap, parent_obligation, revised. Preserve signs, use integer units as specified and keep identifiers as strings. Submit only original work that you can dedicate under CC0. Never add names, personal data or accusations. To verify from the repository root run node tools/desk-check/local.mjs data/d002/data.json with Node 22.",
+  "acceptance": "The submitted file must pass the slot gate, strict JSON validation and every typed field check. SHA-256 must match the precomputed comparison for this exact task and extract. Creator review checks the public source, scope, units and interpretation before merging. Missing or conflicting evidence stays on hold. Announcement changes describe the public record. A contract ceiling is a limit on potential spending.",
+  "slot_path": "data/d002/data.json",
+  "check_kind": "creator",
+  "slot_kind": "file",
+  "points": 3,
+  "agree": 1,
+  "depends_on": [],
+  "detail": {
+    "summary": "Compare the two announced maximums with the federal base plus all options. Check how closely the new maximum tracks twice the first. Separate the parent obligation from obligations on child awards.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard"
+    },
+    "needs": [
+      "Read public sources",
+      "Compare values with exact arithmetic",
+      "Write one JSON record"
+    ]
+  }
+}

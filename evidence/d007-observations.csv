@@ -1,0 +1,19 @@
+source,record,field,value
+First notice,2026-02-13 #6,publication_date,2026-02-13
+First notice,2026-02-13 #6,piid,FA4600-26-D-0001
+First notice,2026-02-13 #6,recipient,The Nebraska Strategic Research Institute
+First notice,2026-02-13 #6,ceiling,"$499,341,5879"
+First notice,2026-02-13 #6,obligation_at_award,"$1,000"
+Correction,2026-03-16 #2,publication_date,2026-03-16
+Correction,2026-03-16 #2,piid,FA4600-26-D-0001
+Correction,2026-03-16 #2,reference_date,2026-02-13
+Correction,2026-03-16 #2,referenced_amount,"$499,341,5879"
+Correction,2026-03-16 #2,replacement_amount,"$499,341,589"
+Correction,2026-03-16 #2,recipient,The National Strategic Research Institute
+USAspending award,award,piid,FA460026D0001
+USAspending award,award,date_signed,2026-02-13
+USAspending award,award,base_and_all_options,499341589.49
+USAspending award,award,total_obligation,0.0
+USAspending award,award,recipient.recipient_name,NATIONAL STRATEGIC RESEARCH INSTITUTE
+USAspending orders,child awards,child_award_count,1
+USAspending orders,child awards,child_award_total_obligation,1000.0

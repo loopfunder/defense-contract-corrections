@@ -1,0 +1,17 @@
+source,record,field,value
+First notice,2015-02-13 #10,publication_date,2015-02-13
+First notice,2015-02-13 #10,piid,SPE300-15-D-3146
+First notice,2015-02-13 #10,maximum,"$35,500,000"
+First notice,2015-02-13 #10,completion_date,2015-11-07
+Revised notice,2015-02-18 #15,publication_date,2015-02-18
+Revised notice,2015-02-18 #15,piid,SPE300-15-D-3146
+Revised notice,2015-02-18 #15,maximum,"$61,500,000"
+Revised notice,2015-02-18 #15,completion_date,2016-01-16
+Correction,2015-02-19 #7,publication_date,2015-02-19
+Correction,2015-02-19 #7,piid,SPE300-15-D-3146
+Correction,2015-02-19 #7,reference_date,2015-02-13
+Correction,2015-02-19 #7,referenced_amount,"$35,500,000"
+Correction,2015-02-19 #7,replacement_amount,"$61,500,000"
+USAspending award,award,piid,SPE30015D3146
+USAspending award,award,date_signed,2015-02-13
+USAspending award,award,base_and_all_options,61500000.0

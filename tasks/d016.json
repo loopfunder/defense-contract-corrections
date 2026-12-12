@@ -1,0 +1,69 @@
+{
+  "id": "d016",
+  "title": "Did both Sysco corrections match the award record?",
+  "question": "For Sysco Hampton Roads, record the contract ID, original maximum, revised amount and corrected award date. Compare the revised figures with the federal action date and potential value. Which corrected fields match?",
+  "method": "Use the ID in both September releases and exclude other suppliers. Read action_date and base_and_all_options_value on modification 0. Compare both exactly, excluding later orders and the performance start date. Remove hyphens from IDs. Enter USD as integer cents.",
+  "sources": [
+    {
+      "label": "Original notice",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/606026/contracts-for-sep-23-2014/",
+      "locator": "Sysco Hampton Roads · 2014-09-23 · shard-00002.parquet · row_index 36 · SHA-256 of UTF-8 text",
+      "sha256": "4f56e8e13303850e2515d62bf99f1ff7fc67f262f76b3b8902941c02b381151e"
+    },
+    {
+      "label": "Correction",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/606696/contracts-for-sep-29-2014/",
+      "locator": "Sysco Hampton Roads · 2014-09-29 · shard-00002.parquet · row_index 89 · SHA-256 of UTF-8 text",
+      "sha256": "f7960e8ef9e1a5d3fa8e621ab1bd5d210ca194b700857be975af927583594751"
+    },
+    {
+      "label": "USAspending",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_IDV_SPE30015D3100_9700/",
+      "locator": "Transaction 0 in evidence CSV · use action fields from the transaction download. Award API totals can include later changes."
+    }
+  ],
+  "evidence": "evidence/fresh-d016.csv",
+  "fields": [
+    {
+      "key": "contract_id",
+      "label": "Contract ID",
+      "unit": "id"
+    },
+    {
+      "key": "original_cents",
+      "label": "Original amount",
+      "unit": "cents"
+    },
+    {
+      "key": "corrected_cents",
+      "label": "Corrected amount",
+      "unit": "cents"
+    },
+    {
+      "key": "corrected_date",
+      "label": "Corrected award date",
+      "unit": "date"
+    },
+    {
+      "key": "action_date",
+      "label": "Federal action date",
+      "unit": "date"
+    },
+    {
+      "key": "all_options_cents",
+      "label": "Base plus all options",
+      "unit": "cents"
+    },
+    {
+      "key": "matches",
+      "label": "Matching corrected fields",
+      "unit": "choice",
+      "options": [
+        "Date only",
+        "Amount only",
+        "Both",
+        "Neither"
+      ]
+    }
+  ]
+}

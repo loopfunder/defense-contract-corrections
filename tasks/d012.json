@@ -1,0 +1,64 @@
+{
+  "id": "d012",
+  "title": "How much did the P+S amount change?",
+  "question": "Compare the award amounts in both notices for P+S Construction. Record the contract ID, original and revised amounts, signed change and federal transaction value including all options. Which notice matches that transaction value?",
+  "method": "Subtract the original award amount from the revised amount. Preserve the sign. Use base_and_all_options_value on modification 0 and compare exact dollars. Ignore later modifications. Remove hyphens from IDs. Enter USD as integer cents.",
+  "sources": [
+    {
+      "label": "Original notice",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/2801344/contracts-for-oct-5-2021/",
+      "locator": "P+S Construction · 2021-10-05 · shard-00000.parquet · row_index 11 · SHA-256 of UTF-8 text",
+      "sha256": "6bfd50e7fcbef8ceec6f398b323e59a60edcef5ed05ff450bf947989f00fba52"
+    },
+    {
+      "label": "Correction",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/2805113/contracts-for-oct-7-2021/",
+      "locator": "P+S Construction · 2021-10-07 · shard-00000.parquet · row_index 2 · SHA-256 of UTF-8 text",
+      "sha256": "4d1af4f56a18d5f05b1af7dd6972e143b13835ba67c6f49c7380f27d225e20fe"
+    },
+    {
+      "label": "USAspending",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_FA283521C0029_9700_-NONE-_-NONE-/",
+      "locator": "Transaction 0 in evidence CSV · use action fields from the transaction download. Award API totals can include later changes."
+    }
+  ],
+  "evidence": "evidence/fresh-d012.csv",
+  "fields": [
+    {
+      "key": "contract_id",
+      "label": "Contract ID",
+      "unit": "id"
+    },
+    {
+      "key": "original_cents",
+      "label": "Original amount",
+      "unit": "cents"
+    },
+    {
+      "key": "corrected_cents",
+      "label": "Corrected amount",
+      "unit": "cents"
+    },
+    {
+      "key": "difference_cents",
+      "label": "Corrected minus original",
+      "unit": "cents"
+    },
+    {
+      "key": "all_options_cents",
+      "label": "Base plus all options",
+      "unit": "cents"
+    },
+    {
+      "key": "matches",
+      "label": "Matching notice",
+      "unit": "choice",
+      "options": [
+        "Original",
+        "Correction",
+        "Both",
+        "Neither"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "filters": {
+    "award_type_codes": [
+      "IDV_B_B",
+      "IDV_B_A",
+      "IDV_B_C"
+    ],
+    "award_ids": [
+      "SPE60526D8506",
+      "SPE30015D3100"
+    ],
+    "time_period": [
+      {
+        "start_date": "2014-09-01",
+        "end_date": "2026-08-31"
+      }
+    ]
+  },
+  "limit": 2000,
+  "file_format": "csv",
+  "columns": [
+    "contract_transaction_unique_key",
+    "contract_award_unique_key",
+    "award_id_piid",
+    "modification_number",
+    "action_date",
+    "federal_action_obligation",
+    "base_and_exercised_options_value",
+    "base_and_all_options_value",
+    "current_total_value_of_award",
+    "potential_total_value_of_award",
+    "recipient_name",
+    "recipient_uei",
+    "solicitation_identifier",
+    "multiple_or_single_award_idv",
+    "period_of_performance_start_date",
+    "period_of_performance_current_end_date",
+    "period_of_performance_potential_end_date"
+  ]
+}

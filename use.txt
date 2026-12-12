@@ -1,0 +1,7 @@
+Defense Contract Corrections
+Trace a defense contract from its original announcement to the official correction. Compare both with the federal award record and see which figures describe a spending limit or a commitment.
+
+Open https://loopfunder.github.io/defense-contract-corrections/ for the source links and methods.
+Download release/records.json for full comparisons, release/records.csv for values and catalog.json for file hashes. Find canonical submissions under data/dNNN/data.json.
+The original comparisons are CC0-1.0. Code is Apache-2.0. Consult each publisher for terms on underlying sources.
+Announcement changes describe the public record. A contract ceiling is a limit on potential spending.

@@ -1,0 +1,69 @@
+{
+  "id": "d005",
+  "title": "How many food awards do the three notices describe?",
+  "question": "Trace the first Lexington announcement, revised notice and correction. Count distinct contract IDs and compare the two published completion dates. Calculate what happens if someone adds the first and revised maximums as separate awards.",
+  "method": "Count unique IDs after removing hyphens. Compute elapsed calendar days between the two completion dates. Add only the first and revised maximums for the hypothetical sum. Use the last correction as the final maximum, compare it to federal base_and_all_options, then subtract it from the hypothetical sum. Return money in cents.",
+  "sources": [
+    {
+      "label": "First notice",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/606788/contracts-for-feb-13-2015/",
+      "locator": "Archive shard 00002, 2015-02-13, row_index 10. SHA-256 covers UTF-8 paragraph text.",
+      "sha256": "7e4caced4d85b169fdc3602edddad38d1ea8e383bce58061f8cd1a6e29eac8ae"
+    },
+    {
+      "label": "Revised notice",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/606789/contracts-for-feb-18-2015/",
+      "locator": "Archive shard 00002, 2015-02-18, row_index 15. SHA-256 covers UTF-8 paragraph text.",
+      "sha256": "35ff6adaad77d40b62a0f51c31890d2a336c2131bf1437dce43a35346756348b"
+    },
+    {
+      "label": "Correction",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/606790/contracts-for-feb-19-2015/",
+      "locator": "Archive shard 00002, 2015-02-19, row_index 7. SHA-256 covers UTF-8 paragraph text.",
+      "sha256": "8421f73d30b1dbf48f3cceb0f3cfdd3a148c0fbf77dd4b534b989b794014a782"
+    },
+    {
+      "label": "USAspending award",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_IDV_SPE30015D3146_9700/",
+      "locator": "GET on December 11, 2026. Inspect piid, date_signed, base_and_all_options. SHA-256 covers response bytes.",
+      "sha256": "7623c9c1e48cf6cab748ddc7bac671224759f433df49f66d021a826ee114444e"
+    }
+  ],
+  "fields": [
+    {
+      "key": "distinct_ids",
+      "label": "Unique contract IDs",
+      "unit": "count"
+    },
+    {
+      "key": "extension_days",
+      "label": "Change in completion date, days",
+      "unit": "count"
+    },
+    {
+      "key": "pair_sum",
+      "label": "First plus revised maximum",
+      "unit": "cents"
+    },
+    {
+      "key": "final_maximum",
+      "label": "Final maximum",
+      "unit": "cents"
+    },
+    {
+      "key": "excess",
+      "label": "Hypothetical sum minus final maximum",
+      "unit": "cents"
+    },
+    {
+      "key": "federal_check",
+      "label": "Final versus federal base and options",
+      "unit": "choice",
+      "options": [
+        "Equal",
+        "Different"
+      ]
+    }
+  ],
+  "evidence": "evidence/d005-observations.csv"
+}

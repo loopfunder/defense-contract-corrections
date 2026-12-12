@@ -1,0 +1,14 @@
+source,record,field,value
+First notice,2015-10-15 #10,publication_date,2015-10-15
+First notice,2015-10-15 #10,piid,SPE600-16-D-4000
+First notice,2015-10-15 #10,estimate_for_first_piid,"$17,302,637"
+First notice,2015-10-15 #10,second_piid,SPE600-16-D-4004
+First notice,2015-10-15 #10,estimate_for_second_piid,"$12,763,812"
+Correction,2015-10-16 #1,publication_date,2015-10-16
+Correction,2015-10-16 #1,piid,SPE600-16-D-4000
+Correction,2015-10-16 #1,reference_date,2015-10-15
+Correction,2015-10-16 #1,referenced_amount,"$17,302,637"
+Correction,2015-10-16 #1,replacement_amount,"$23,214,071"
+USAspending award,award,piid,SPE60016D4000
+USAspending award,award,date_signed,2015-10-15
+USAspending award,award,base_and_all_options,23214071.41

@@ -1,0 +1,62 @@
+{
+  "id": "d010",
+  "title": "When did Petroleum Traders receive its award?",
+  "question": "Use only the Petroleum Traders line in the grouped notice. Record its contract ID, announced amount, corrected award date, federal action date and value including all options. Does the corrected date match the action date?",
+  "method": "Use the first company in both releases. Compare the award date explicitly given in the correction with action_date on modification 0. Read base_and_all_options_value at cent precision. Ignore publication and service dates. Remove hyphens from IDs. Enter USD as integer cents.",
+  "sources": [
+    {
+      "label": "Original notice",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/4344447/contracts-for-nov-28-2025/",
+      "locator": "Petroleum Traders · 2025-11-28 · shard-00000.parquet · row_index 14 · SHA-256 of UTF-8 text",
+      "sha256": "e9e753acba5f981592ff7f67254279daf766c91e0c4d533ae8c9f76636c9f6c6"
+    },
+    {
+      "label": "Correction",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/4351194/contracts-for-dec-5-2025/",
+      "locator": "Petroleum Traders · 2025-12-05 · shard-00000.parquet · row_index 9 · SHA-256 of UTF-8 text",
+      "sha256": "1ce4bad8c78961d9898fb0656bec74eccd0ad093700c6de2cd623c45537bef03"
+    },
+    {
+      "label": "USAspending",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_IDV_SPE60526D8506_9700/",
+      "locator": "Transaction 0 in evidence CSV · use action fields from the transaction download. Award API totals can include later changes."
+    }
+  ],
+  "evidence": "evidence/fresh-d010.csv",
+  "fields": [
+    {
+      "key": "contract_id",
+      "label": "Contract ID",
+      "unit": "id"
+    },
+    {
+      "key": "announced_cents",
+      "label": "Announced amount",
+      "unit": "cents"
+    },
+    {
+      "key": "corrected_date",
+      "label": "Corrected award date",
+      "unit": "date"
+    },
+    {
+      "key": "action_date",
+      "label": "Federal action date",
+      "unit": "date"
+    },
+    {
+      "key": "all_options_cents",
+      "label": "Base plus all options",
+      "unit": "cents"
+    },
+    {
+      "key": "date_match",
+      "label": "Dates agree",
+      "unit": "choice",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    }
+  ]
+}

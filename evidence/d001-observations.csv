@@ -1,0 +1,16 @@
+source,record,field,value
+First notice,2026-02-09 #0,publication_date,2026-02-09
+First notice,2026-02-09 #0,piid,FA8571-26-A-0003
+First notice,2026-02-09 #0,recipient,Alabama Institute for Deaf & Blind
+First notice,2026-02-09 #0,agreement_maximum,"$15,000,000,000"
+Correction,2026-02-13 #8,publication_date,2026-02-13
+Correction,2026-02-13 #8,piid,FA8571-26-A-0003
+Correction,2026-02-13 #8,reference_date,2025-02-09
+Correction,2026-02-13 #8,referenced_amount,"$15,000,000,000"
+Correction,2026-02-13 #8,replacement_amount,"$15,000,000"
+Correction,2026-02-13 #8,recipient,Alabama Institute for Deaf & Blind
+USAspending award,award,piid,FA857126A0003
+USAspending award,award,date_signed,2026-02-06
+USAspending award,award,base_and_all_options,15000000.0
+USAspending award,award,total_obligation,0.0
+USAspending award,award,recipient.recipient_name,ALABAMA INSTITUTE FOR DEAF & BLIND

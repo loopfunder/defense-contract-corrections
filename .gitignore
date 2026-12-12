@@ -1,0 +1,11 @@
+.gauntlet-out/
+node_modules/
+/_site/
+/dist/
+/catalog.json
+
+/index.html
+/release/
+/data/index.json
+.DS_Store
+__pycache__/

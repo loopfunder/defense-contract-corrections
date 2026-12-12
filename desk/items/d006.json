@@ -1,0 +1,25 @@
+{
+  "item_id": "d006",
+  "title": "Which of the two estimates changed?",
+  "brief": "Match the correction to one of the two agreements in the first announcement. Preserve the unaffected estimate. Calculate both the change for the matched ID and the combined estimates after applying the correction once.\n\nPair each estimate with its own preceding ID. Report the changed ID in uppercase without hyphens. Keep the other figure unchanged, then add it to the replacement. Subtract the original matched estimate from its replacement. Compare the replacement to the exact federal base_and_all_options for that ID. Return signed cents.\n\nRead the field definitions and public source locators in https://raw.githubusercontent.com/loopfunder/defense-contract-corrections/main/tasks/d006.json\nUse the pinned extract at https://raw.githubusercontent.com/loopfunder/defense-contract-corrections/main/evidence/d006-observations.csv\nThe repository's REPRODUCE.md explains how to recheck it against the source. Do your own comparison and flag conflicting evidence for review.\n\nSubmit one compact JSON line to data/d006/data.json with a single trailing LF. Alphabetize keys at both levels. Use this shape with the calculated values in place of the empty object.\n{\"attested_original\":true,\"item\":\"d006\",\"licence\":\"CC0-1.0\",\"values\":{}}\nRequired values in order are change, changed_id, federal_gap, pair_total, unaffected. Preserve signs, use integer units as specified and keep identifiers as strings. Submit only original work that you can dedicate under CC0. Never add names, personal data or accusations. To verify from the repository root run node tools/desk-check/local.mjs data/d006/data.json with Node 22.",
+  "acceptance": "The submitted file must pass the slot gate, strict JSON validation and every typed field check. SHA-256 must match the precomputed comparison for this exact task and extract. Creator review checks the public source, scope, units and interpretation before merging. Missing or conflicting evidence stays on hold. Announcement changes describe the public record. A contract ceiling is a limit on potential spending.",
+  "slot_path": "data/d006/data.json",
+  "check_kind": "creator",
+  "slot_kind": "file",
+  "points": 3,
+  "agree": 1,
+  "depends_on": [],
+  "detail": {
+    "summary": "Match the correction to one of the two agreements in the first announcement. Preserve the unaffected estimate. Calculate both the change for the matched ID and the combined estimates after applying the correction once.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard"
+    },
+    "needs": [
+      "Read public sources",
+      "Compare values with exact arithmetic",
+      "Write one JSON record"
+    ]
+  }
+}

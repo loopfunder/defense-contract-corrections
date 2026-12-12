@@ -1,0 +1,44 @@
+{
+  "filters": {
+    "award_type_codes": [
+      "C",
+      "D"
+    ],
+    "award_ids": [
+      "N4008526C0008",
+      "N4008526C0013",
+      "HT001123F0015",
+      "FA283521C0029",
+      "W912DR19C0013",
+      "W52P1J19C0004",
+      "N4008516C6119"
+    ],
+    "time_period": [
+      {
+        "start_date": "2014-09-01",
+        "end_date": "2026-08-31"
+      }
+    ]
+  },
+  "limit": 2000,
+  "file_format": "csv",
+  "columns": [
+    "contract_transaction_unique_key",
+    "contract_award_unique_key",
+    "award_id_piid",
+    "modification_number",
+    "action_date",
+    "federal_action_obligation",
+    "base_and_exercised_options_value",
+    "base_and_all_options_value",
+    "current_total_value_of_award",
+    "potential_total_value_of_award",
+    "recipient_name",
+    "recipient_uei",
+    "solicitation_identifier",
+    "multiple_or_single_award_idv",
+    "period_of_performance_start_date",
+    "period_of_performance_current_end_date",
+    "period_of_performance_potential_end_date"
+  ]
+}

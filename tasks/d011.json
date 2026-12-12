@@ -1,0 +1,69 @@
+{
+  "id": "d011",
+  "title": "Which obligation matches the Axiom modification?",
+  "question": "Compare the original and corrected statements of funds obligated for Axiom’s P00004. Record the order ID, both stated obligations, the transaction obligation and both stated service end dates. Which notice matches the federal obligation to the nearest dollar?",
+  "method": "Use the funds sentence in each notice. Exclude the introductory modification amount and the whole order total. Use P00004 only. Preserve cents for federal_action_obligation and round only for the comparison. Remove hyphens from IDs. Enter USD as integer cents.",
+  "sources": [
+    {
+      "label": "Original notice",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/3687295/contracts-for-feb-26-2024/",
+      "locator": "Axiom Resource Management · 2024-02-26 · shard-00000.parquet · row_index 17 · SHA-256 of UTF-8 text",
+      "sha256": "40b8e306f9be086f22cb5225d658fcd8a7eab88d4205663362d1e949f65ae277"
+    },
+    {
+      "label": "Correction",
+      "url": "https://www.war.gov/News/Contracts/Contract/Article/3691213/contracts-for-feb-29-2024/",
+      "locator": "Axiom Resource Management · 2024-02-29 · shard-00000.parquet · row_index 23 · SHA-256 of UTF-8 text",
+      "sha256": "3a69acce78b93989f8c40f0bf4486d51cb19f48fa67945e1857f8e623d85b20e"
+    },
+    {
+      "label": "USAspending",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_HT001123F0015_9700_GS35F360DA_4732/",
+      "locator": "Transaction P00004 in evidence CSV · use action fields from the transaction download. Award API totals can include later changes."
+    }
+  ],
+  "evidence": "evidence/fresh-d011.csv",
+  "fields": [
+    {
+      "key": "contract_id",
+      "label": "Order ID",
+      "unit": "id"
+    },
+    {
+      "key": "original_cents",
+      "label": "Original stated obligation",
+      "unit": "cents"
+    },
+    {
+      "key": "corrected_cents",
+      "label": "Revised stated obligation",
+      "unit": "cents"
+    },
+    {
+      "key": "obligation_cents",
+      "label": "Federal action obligation",
+      "unit": "cents"
+    },
+    {
+      "key": "original_end",
+      "label": "Original service end",
+      "unit": "date"
+    },
+    {
+      "key": "corrected_end",
+      "label": "Revised service end",
+      "unit": "date"
+    },
+    {
+      "key": "matches",
+      "label": "Matching notice",
+      "unit": "choice",
+      "options": [
+        "Original",
+        "Correction",
+        "Both",
+        "Neither"
+      ]
+    }
+  ]
+}

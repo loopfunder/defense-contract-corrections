@@ -1,0 +1,16 @@
+source,record,field,value
+First notice,2014-09-23 #34,publication_date,2014-09-23
+First notice,2014-09-23 #34,piid,SPE300-14-D-3043
+First notice,2014-09-23 #34,maximum,"$10,200,000"
+Correction,2014-09-29 #88,publication_date,2014-09-29
+Correction,2014-09-29 #88,piid,SPE300-14-D-3043
+Correction,2014-09-29 #88,reference_date,2014-09-23
+Correction,2014-09-29 #88,referenced_amount,"$10,200,000"
+Correction,2014-09-29 #88,replacement_amount,"$10,650,000"
+Correction,2014-09-29 #88,award_date,2014-09-29
+USAspending award,award,piid,SPE30014D3043
+USAspending award,award,date_signed,2014-09-29
+USAspending award,award,base_and_all_options,10200000.0
+USAspending actions,results[0],modification_number,0
+USAspending actions,results[0],action_date,2014-09-29
+USAspending actions,results[0],federal_action_obligation,0.0

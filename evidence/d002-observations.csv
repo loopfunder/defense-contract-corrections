@@ -1,0 +1,15 @@
+source,record,field,value
+First notice,2026-05-22 #8,publication_date,2026-05-22
+First notice,2026-05-22 #8,piid,SPE300-26-D-3015
+First notice,2026-05-22 #8,maximum,"$75,108,333"
+Correction,2026-05-27 #12,publication_date,2026-05-27
+Correction,2026-05-27 #12,piid,SPE300-26-D-3015
+Correction,2026-05-27 #12,reference_date,2026-05-22
+Correction,2026-05-27 #12,referenced_amount,"$75,108,333"
+Correction,2026-05-27 #12,replacement_amount,"$150,216,668"
+USAspending award,award,piid,SPE30026D3015
+USAspending award,award,date_signed,2026-05-22
+USAspending award,award,base_and_all_options,150216667.87
+USAspending award,award,total_obligation,0.0
+USAspending orders,child awards,child_award_count,1504
+USAspending orders,child awards,child_award_total_obligation,24052431.02

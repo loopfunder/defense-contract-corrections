@@ -1,0 +1,16 @@
+source,record,field,value
+First notice,2025-02-20 #9,publication_date,2025-02-20
+First notice,2025-02-20 #9,piid,SPE605-25-D-1254
+First notice,2025-02-20 #9,estimate,"$9,771,059"
+Correction,2025-02-25 #4,publication_date,2025-02-25
+Correction,2025-02-25 #4,piid,SPE605-25-D-1254
+Correction,2025-02-25 #4,reference_date,2025-02-20
+Correction,2025-02-25 #4,referenced_amount,"$9,771,059"
+Correction,2025-02-25 #4,replacement_amount,"$28,183,588"
+Correction,2025-02-25 #4,award_date,2025-02-24
+USAspending award,award,piid,SPE60525D1254
+USAspending award,award,date_signed,2025-02-24
+USAspending award,award,base_and_all_options,9771059.18
+USAspending actions,results[0],modification_number,0
+USAspending actions,results[0],action_date,2025-02-24
+USAspending actions,results[0],federal_action_obligation,0.0

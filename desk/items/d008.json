@@ -1,0 +1,25 @@
+{
+  "item_id": "d008",
+  "title": "Can an award be matched without an ID in the first notice?",
+  "brief": "Use the recipient, amount and date in the correction to link it to the first announcement. Recover the contract ID and compare the original obligation to the initial federal action. Distinguish the headline amount, optional value and obligated funds.\n\nRemove hyphens and uppercase the contract ID. Check the first publication against both date_signed and action_date for modification 0. Subtract the headline amount from the value including options, then subtract the initial obligation from the headline. Report the signed difference between the announced obligation and modification 0. Use cents.\n\nRead the field definitions and public source locators in https://raw.githubusercontent.com/loopfunder/defense-contract-corrections/main/tasks/d008.json\nUse the pinned extract at https://raw.githubusercontent.com/loopfunder/defense-contract-corrections/main/evidence/d008-observations.csv\nThe repository's REPRODUCE.md explains how to recheck it against the source. Do your own comparison and flag conflicting evidence for review.\n\nSubmit one compact JSON line to data/d008/data.json with a single trailing LF. Alphabetize keys at both levels. Use this shape with the calculated values in place of the empty object.\n{\"attested_original\":true,\"item\":\"d008\",\"licence\":\"CC0-1.0\",\"values\":{}}\nRequired values in order are contract_id, date_check, headline_gap, initial_obligation, obligation_gap, option_difference. Preserve signs, use integer units as specified and keep identifiers as strings. Submit only original work that you can dedicate under CC0. Never add names, personal data or accusations. To verify from the repository root run node tools/desk-check/local.mjs data/d008/data.json with Node 22.",
+  "acceptance": "The submitted file must pass the slot gate, strict JSON validation and every typed field check. SHA-256 must match the precomputed comparison for this exact task and extract. Creator review checks the public source, scope, units and interpretation before merging. Missing or conflicting evidence stays on hold. Announcement changes describe the public record. A contract ceiling is a limit on potential spending.",
+  "slot_path": "data/d008/data.json",
+  "check_kind": "creator",
+  "slot_kind": "file",
+  "points": 3,
+  "agree": 1,
+  "depends_on": [],
+  "detail": {
+    "summary": "Use the recipient, amount and date in the correction to link it to the first announcement. Recover the contract ID and compare the original obligation to the initial federal action. Distinguish the headline amount, optional value and obligated funds.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard"
+    },
+    "needs": [
+      "Read public sources",
+      "Compare values with exact arithmetic",
+      "Write one JSON record"
+    ]
+  }
+}
